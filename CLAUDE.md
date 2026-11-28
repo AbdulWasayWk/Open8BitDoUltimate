@@ -69,7 +69,7 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
 
 - [x] RE: config image, mapping, sticks/triggers/features, vibration (+ test), gyro, lighting, macros, names,
       identification, firmware server + file format + update procedure
-- [x] Core library + 52 unit tests + scripted GUI smoke test (simulator) (packets vs official builders, layout vs native writers, update flow vs simulator)
+- [x] Core library + 53 unit tests + scripted GUI smoke test (simulator) (packets vs official builders, layout vs native writers, update flow vs simulator)
 - [x] CLI for every feature; GUI (Buttons, Sticks & triggers, Vibration, Lighting, Motion, Macros, Profiles & backup,
       Firmware); checked offscreen against the simulator and the real receiver
 - [x] Read-only hardware checks on the receiver: identify, version, PID query, firmware CRC reads (C3) all answer as
@@ -102,6 +102,12 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
 - Through the receiver, firmware C3 for the controller uses channel 0x06: untested.
 
 ## Findings log
+- 2026-11-28: **Bug fixed: RT and Home bits were swapped in `MAP_BITS`.** User: "On profile 2, pressing RT opens the
+  steam overlay". Profile 2 (made in our GUI) held RT = 0x20000, Home = 0x8000. Official `AutoR2AndHome` (called
+  before every read) picks `changeKey()` (KEY_R2_MAP 0x8000, KEY_HOME_MAP 0x20000) for every pad except an SN30 Pro+
+  with firmware ≤ 3.02 (`originalKey()`, the reverse); I had read it backwards. So 0x20000 = Guide on the Ultimate 2,
+  and mapping and macro bits are the same for every shared button. Test added. Profiles created before this fix carry
+  the swap and need RT/Home rewritten. (hw + vendor-app)
 <!-- newest first: YYYY-MM-DD: finding (source) -->
 - 2026-11-28: Official images (`8BitDo Ultimate Software V2.g.resources`, e.g. `resource/mapping/ultimate2_mapping_mm.png`,
   `back_ultimate2_1_mm.png`) show the front: View · Home · Menu, square-icon button · ★, Profile pill + 3 LEDs; back:

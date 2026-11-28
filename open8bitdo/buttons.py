@@ -2,7 +2,7 @@
 
 The config image has a 22-entry table per profile, one u32 per physical button (index = MAP_KEY_E in the official
 app), holding a bitmask of the outputs that button produces (`MAP_BITS`). Macros, their trigger buttons and the gyro
-activation button use a different layout (`MACRO_BITS`): the same for most buttons, but RT/Home swap places.
+activation button use `MACRO_BITS`, which has the same values for every button the two have in common.
 """
 from __future__ import annotations
 
@@ -32,12 +32,14 @@ BY_KEY = {b.key: b for b in BUTTONS}
 BY_INDEX = {b.index: b for b in BUTTONS}
 EXTRA_BUTTONS = ("pr", "pl", "l4", "r4")   # unassigned (0) by default
 
-# Output bits in the mapping table (official BasicAdvanceUIData KEY_*_MAP / DIR_*_MAP).
+# Output bits in the mapping table (official BasicAdvanceUIData KEY_*_MAP / DIR_*_MAP). RT and Home are set at run
+# time by AutoR2AndHome: changeKey() (RT 0x8000, Home 0x20000) for every pad except the old SN30 Pro+ firmware
+# (originalKey(): RT 0x20000, Home 0x8000). Verified on the Ultimate 2: RT = 0x20000 makes RT press Guide.
 MAP_BITS = {
     "a": 0x2000, "b": 0x1000, "x": 0x10, "y": 0x20,
-    "lb": 0x400, "rb": 0x800, "lt": 0x4000, "rt": 0x20000,
+    "lb": 0x400, "rb": 0x800, "lt": 0x4000, "rt": 0x8000,
     "l3": 0x2, "r3": 0x4, "view": 0x8, "menu": 0x1,
-    "home": 0x8000, "star": 0x10000,                     # star = "menu/share": the button's own function (turbo)
+    "home": 0x20000, "star": 0x10000,                     # star = "menu/share": the button's own function (turbo)
     "up": 0x200, "down": 0x100, "left": 0x80, "right": 0x40,
     "screenshot": 0x400000, "turbo": 0x800000, "auto_turbo": 0x1000000,
     "pr": 0x2000000, "pl": 0x4000000, "l4": 0x200000, "r4": 0x40000000,

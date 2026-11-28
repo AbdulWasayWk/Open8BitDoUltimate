@@ -94,10 +94,11 @@ Layout (little-endian, `[3]` = one per profile slot), offsets checked against th
 Index (physical button): 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT, 8 L3, 9 R3, 10 View/−, 11 Menu/+, 12 ☆,
 13 Home, 14 ↑, 15 ↓, 16 ←, 17 →, 18 PR, 19 PL, 20 L4, 21 R4.
 
-Value = bitmask of outputs: A 0x2000, B 0x1000, X 0x10, Y 0x20, LB 0x400, RB 0x800, LT 0x4000, RT 0x20000,
-L3 0x2, R3 0x4, View 0x8, Menu 0x1, Home 0x8000, ☆/share 0x10000, screenshot 0x400000, turbo 0x800000,
+Value = bitmask of outputs: A 0x2000, B 0x1000, X 0x10, Y 0x20, LB 0x400, RB 0x800, LT 0x4000, RT 0x8000,
+L3 0x2, R3 0x4, View 0x8, Menu 0x1, Home 0x20000, ☆/share 0x10000, screenshot 0x400000, turbo 0x800000,
 auto-turbo 0x1000000, PR 0x2000000, PL 0x4000000, L4 0x200000, R4 0x40000000, ↑ 0x200, ↓ 0x100, ← 0x80, → 0x40;
-0 = disabled. (For this controller the app uses the "original" RT/Home bits; other 8BitDo pads swap them.)
+0 = disabled. RT/Home come from `AutoR2AndHome`: `changeKey` (RT 0x8000, Home 0x20000) on every pad but the old
+SN30 Pro+ firmware (`originalKey`, the reverse). Writing RT = 0x20000 on the Ultimate 2 makes RT press Guide.
 
 A new controller's image is **all 0xFF** except mode / current slot (current slot 3 = no profile, built-in layout)
 **(hw)**. The app creates a profile from a template (`temp_new`): every section flagged, mapping = `getKeys`
@@ -120,7 +121,7 @@ Shown for the Ultimate 2: 0x1/0x2 invert left X/Y, 0x4/0x8 invert right X/Y, 0x1
 
 `name[32] · mode u8 · special u8 · steps u16 · region offset u16 (index × 0x1000) · 2 pad · trigger u32 · repeat u32
 · interval ms u32`. Repeat: 1 = once, 0xFFFFFFFF = while held, N = N times (≤ 99). Trigger uses the **macro bit
-layout**: same as the mapping bits except RT 0x8000 and Home 0x20000; allowed triggers: A B X Y ↑ ↓ ← → PR PL L4 R4
+layout**: the same values as the mapping bits; allowed triggers: A B X Y ↑ ↓ ← → PR PL L4 R4
 LB LT L3 RB RT R3 View Menu ☆.
 
 ### Macro steps

@@ -59,6 +59,17 @@ class Fields(unittest.TestCase):
         # other slots untouched
         self.assertEqual(cfg.mapping(1), buttons.default_mapping(3))
 
+    def test_rt_home_bits_are_official_changekey(self):
+        # AutoR2AndHome → changeKey() for the Ultimate 2: KEY_R2_MAP 0x8000, KEY_HOME_MAP 0x20000. The reverse
+        # (originalKey, old SN30 Pro+ only) makes RT press Guide / open the Steam overlay on this controller.
+        self.assertEqual((buttons.MAP_BITS["rt"], buttons.MAP_BITS["home"]), (0x8000, 0x20000))
+        for mode in (0, 1, 3):
+            table = buttons.default_mapping(mode)
+            self.assertEqual((table[7], table[13]), (0x8000, 0x20000))
+        self.assertEqual(self.cfg.mapping(0)[7], 0x8000)
+        for k in set(buttons.MAP_BITS) & set(buttons.MACRO_BITS):
+            self.assertEqual(buttons.MAP_BITS[k], buttons.MACRO_BITS[k], k)
+
     def test_invalid_table_reads_as_defaults(self):
         cfg = c.Config(bytes(CONFIG_SIZE))
         struct.pack_into("<H", cfg.data, c.OFF_MODE, 0)
