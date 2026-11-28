@@ -107,7 +107,8 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
   before every read) picks `changeKey()` (KEY_R2_MAP 0x8000, KEY_HOME_MAP 0x20000) for every pad except an SN30 Pro+
   with firmware ≤ 3.02 (`originalKey()`, the reverse); I had read it backwards. So 0x20000 = Guide on the Ultimate 2,
   and mapping and macro bits are the same for every shared button. Test added. Profiles created before this fix carry
-  the swap and need RT/Home rewritten. (hw + vendor-app)
+  the swap and need RT/Home rewritten. With the user's OK the user's profile 2 was repaired the same evening (entries
+  7/13 → 0x8000/0x20000; 4 bytes changed at 0x15d/0x175, read back, other slots untouched). (hw + vendor-app)
 <!-- newest first: YYYY-MM-DD: finding (source) -->
 - 2026-11-28: Official images (`8BitDo Ultimate Software V2.g.resources`, e.g. `resource/mapping/ultimate2_mapping_mm.png`,
   `back_ultimate2_1_mm.png`) show the front: View · Home · Menu, square-icon button · ★, Profile pill + 3 LEDs; back:
