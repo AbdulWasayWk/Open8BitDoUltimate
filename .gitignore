@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+# Official vendor app and its firmware files (proprietary): local analysis only, never commit.
+vendor-app/
+# Raw USB captures
+captures/
+# Python build output
+build/
+dist/
+*.egg-info/
+packaging/*.pkg.tar.*
+packaging/src/
+packaging/pkg/
+packaging/Open8BitDoUltimate/

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Open8BitDo
+GenericName=Controller settings
+Comment=Remap buttons, sticks, lighting, macros and update the firmware of the 8BitDo Ultimate 2
+Exec=open8bitdo-gui
+Icon=open8bitdo
+Terminal=false
+Categories=Settings;HardwareSettings;Game;
+Keywords=8BitDo;Ultimate;gamepad;controller;remap;macro;RGB;firmware;Wuchang;
+StartupWMClass=open8bitdo

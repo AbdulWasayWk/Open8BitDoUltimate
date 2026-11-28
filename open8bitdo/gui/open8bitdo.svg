@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#1f2229"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <path d="M34 40 h60 c10 0 16 6 19 16 l6 26 c3 13-2 22-11 22 c-7 0-10-5-15-12 l-4-6 h-50 l-4 6 c-5 7-8 12-15 12
+           c-9 0-14-9-11-22 l6-26 c3-10 9-16 19-16z" fill="#e8e8ec"/>
+  <circle cx="44" cy="62" r="11" fill="none" stroke="#e0553a" stroke-width="4"/>
+  <circle cx="44" cy="62" r="5" fill="#2b2f38"/>
+  <circle cx="76" cy="78" r="9" fill="none" stroke="#e0553a" stroke-width="4"/>
+  <circle cx="76" cy="78" r="4" fill="#2b2f38"/>
+  <rect x="49" y="74" width="5" height="15" rx="1.5" fill="#2b2f38"/>
+  <rect x="44" y="79" width="15" height="5" rx="1.5" fill="#2b2f38"/>
+  <circle cx="88" cy="52" r="4" fill="#2b2f38"/><circle cx="96" cy="60" r="4" fill="#2b2f38"/>
+  <circle cx="80" cy="60" r="4" fill="#2b2f38"/><circle cx="88" cy="68" r="4" fill="#2b2f38"/>
+</svg>

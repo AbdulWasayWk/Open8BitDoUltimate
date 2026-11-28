@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open8bitdo"
+version = "0.1.0"
+description = "Linux app for the 8BitDo Ultimate 2 Wireless controller: remapping, sticks, triggers, vibration, lighting, gyro, macros, firmware updates"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["hidapi", "PySide6"]
+keywords = ["8bitdo", "ultimate 2", "gamepad", "controller", "remap", "macro", "rgb", "firmware"]
+classifiers = ["Operating System :: POSIX :: Linux", "Topic :: System :: Hardware"]
+
+[project.scripts]
+open8bitdo = "open8bitdo.cli:main"
+
+[project.gui-scripts]
+open8bitdo-gui = "open8bitdo.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["open8bitdo*"]
+
+[tool.setuptools.package-data]
+"open8bitdo.gui" = ["*.svg"]

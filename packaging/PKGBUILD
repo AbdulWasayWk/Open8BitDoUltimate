@@ -1,0 +1,40 @@
+# Maintainer: AbdulWasayWk <https://github.com/AbdulWasayWk>
+pkgname=open8bitdo-git
+_repo=Open8BitDoUltimate
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Linux app for the 8BitDo Ultimate 2 Wireless controller: button remapping, sticks, triggers, vibration, lighting, gyro, macros, firmware updates"
+arch=(any)
+url="https://github.com/AbdulWasayWk/Open8BitDoUltimate"
+license=(GPL-3.0-or-later)
+depends=(python python-hidapi pyside6)
+makedepends=(git python-build python-installer python-setuptools python-wheel)
+provides=(open8bitdo)
+conflicts=(open8bitdo)
+install=open8bitdo.install
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf "0.1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "$_repo"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$_repo"
+  python -m unittest discover -s tests -t .
+}
+
+package() {
+  cd "$_repo"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 packaging/70-open8bitdo.rules "$pkgdir/usr/lib/udev/rules.d/70-open8bitdo.rules"
+  install -Dm644 packaging/open8bitdo.desktop "$pkgdir/usr/share/applications/open8bitdo.desktop"
+  install -Dm644 open8bitdo/gui/open8bitdo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/open8bitdo.svg"
+  install -Dm644 README.md docs/PROTOCOL.md -t "$pkgdir/usr/share/doc/$pkgname/"
+}

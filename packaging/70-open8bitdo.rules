@@ -1,0 +1,5 @@
+# Open8BitDo: give the logged-in user access to the 8BitDo Ultimate 2's configuration interface (hidraw).
+#   310b = controller on USB / receiver with the controller linked (X-input), 6012 = controller, 6013 = receiver
+# Steam's 60-steam-input.rules (steam-devices) already covers every 8BitDo device; this is for systems without it.
+# Numbered below 73 so systemd's 73-seat-late.rules applies uaccess.
+SUBSYSTEM=="hidraw", ENV{ID_USB_VENDOR_ID}=="2dc8", ENV{ID_USB_MODEL_ID}=="310b|6012|6013", TAG+="uaccess"

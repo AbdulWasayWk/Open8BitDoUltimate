@@ -1,0 +1,8 @@
+post_install() {
+  echo ">>> Open8BitDo: replug the controller or receiver so the device access rule applies."
+  echo ">>> If you used tools/install-user.sh before, run 'tools/install-user.sh --remove' first."
+}
+
+post_upgrade() {
+  echo ">>> Open8BitDo: restart the app to use the new version."
+}
