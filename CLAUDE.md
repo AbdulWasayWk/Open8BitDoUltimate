@@ -74,7 +74,11 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
       Firmware); checked offscreen against the simulator and the real receiver
 - [x] Read-only hardware checks on the receiver: identify, version, PID query, firmware CRC reads (C3) all answer as
       expected (2026-11-28)
-- [x] Packaging: PKGBUILD, udev rule, desktop file, icon, install-user.sh, README, PROTOCOL.md
+- [x] Packaging: PKGBUILD, udev rule, desktop file, icon, install-user.sh, README, PROTOCOL.md; PKGBUILD verified
+      from a fresh GitHub clone (makepkg: 52 tests, package contents) 2026-11-28
+- [x] Controller picture redrawn after the real Ultimate 2 (user request 2026-11-28: "6 buttons on the front"):
+      View, Home, Menu, square button, ★, Profile + LEDs; back view with LT/RT, L4/R4, PL/PR; edition colours.
+      Home/★ not remappable (as in the official app, whose Ultimate 2 hotspots are the other 20 buttons)
 - [x] Read-only on the controller through the receiver: identify, mode, controller info, full image, lighting mode,
       macros; GUI and CLI against the real controller (2026-11-28, after the pad keep-alive fix)
 - [x] First writes (user's OK, 2026-11-28): vibration test acked, lighting mode 3→2→3 read back, profile 1 created
@@ -99,6 +103,11 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
 
 ## Findings log
 <!-- newest first: YYYY-MM-DD: finding (source) -->
+- 2026-11-28: Official images (`8BitDo Ultimate Software V2.g.resources`, e.g. `resource/mapping/ultimate2_mapping_mm.png`,
+  `back_ultimate2_1_mm.png`) show the front: View · Home · Menu, square-icon button · ★, Profile pill + 3 LEDs; back:
+  L4/R4 (yellow on Wuchang) under the triggers, PR/PL paddles, BT/2.4G switch. Official remap hotspots
+  (`CustomizePosition.getUltimate2`) = 20 buttons, not Home (13) or ★ (12); the square and Profile buttons aren't in
+  the mapping table. Mapping index 12 (★) defaults to 0x10000, or screenshot in Switch mode. (vendor-app)
 - 2026-11-28: **Controller flashed 1.08 → 1.10 wirelessly** (receiver 310b, channel 0x06; replies come back on
   channel 0x05): dry run 36 C3 in 1.0 s (update area erased: 0xBFFE, last half-block 0x3F00 = CRC of 0xFF × 0x800);
   flash = C1, 36 × (C3, 04, 03 × ~89), 36 × C3 verify, C4 (0x23800, 0x6E), 07 → 37 s, all status 0. The receiver
