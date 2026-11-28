@@ -21,7 +21,7 @@ BUTTONS = [
     Button("a", "A", 0), Button("b", "B", 1), Button("x", "X", 2), Button("y", "Y", 3),
     Button("lb", "LB", 4), Button("rb", "RB", 5), Button("lt", "LT", 6), Button("rt", "RT", 7),
     Button("l3", "L3 (left stick press)", 8), Button("r3", "R3 (right stick press)", 9),
-    Button("view", "View / −", 10), Button("menu", "Menu / +", 11), Button("star", "☆ Star", 12),
+    Button("view", "View", 10), Button("menu", "Menu", 11), Button("star", "★ Star", 12),
     Button("home", "Home", 13),
     Button("up", "D-pad up", 14), Button("down", "D-pad down", 15), Button("left", "D-pad left", 16),
     Button("right", "D-pad right", 17),
@@ -56,6 +56,11 @@ TARGET_LABELS = {
     "none": "Disabled", "turbo": "Turbo (☆ default)", "auto_turbo": "Auto turbo", "star": "☆ Star",
     "screenshot": "Screenshot", "pr": "PR", "pl": "PL", "l4": "L4", "r4": "R4",
 }
+# The buttons the official app lets you remap on the Ultimate 2 (CustomizePosition.getUltimate2): everything but Home
+# and ★ Star (the Profile and square buttons aren't in the mapping table at all).
+REMAPPABLE = ["a", "b", "x", "y", "lb", "rb", "lt", "rt", "l3", "r3", "view", "menu", "up", "down", "left", "right",
+              "pr", "pl", "l4", "r4"]
+
 # The ☆ button's "turbo" choice is stored as the menu/share bit (its factory function); AUTO_TURBO has its own bit.
 TARGET_BITS = dict(MAP_BITS, none=MAP_NONE, turbo=MAP_BITS["star"])
 

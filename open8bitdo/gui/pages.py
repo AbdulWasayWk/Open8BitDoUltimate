@@ -47,57 +47,70 @@ class ButtonsPage(Page):
     title = "Buttons"
     icon = "buttons"
     GROUPS = [("Face buttons", ["a", "b", "x", "y"]),
-              ("Shoulders and triggers", ["lb", "rb", "lt", "rt"]),
-              ("Extra buttons", ["l4", "r4", "pl", "pr"]),
-              ("Sticks (press)", ["l3", "r3"]),
               ("D-pad", ["up", "down", "left", "right"]),
-              ("Centre buttons", ["view", "menu", "star", "home"])]
+              ("Shoulders and triggers", ["lb", "rb", "lt", "rt"]),
+              ("Back buttons", ["l4", "r4", "pl", "pr"]),
+              ("Sticks and centre", ["l3", "r3", "view", "menu"])]
+    SHORT = {"l3": "L3 (left stick)", "r3": "R3 (right stick)", "pl": "PL (left paddle)", "pr": "PR (right paddle)",
+             "up": "D-pad ↑", "down": "D-pad ↓", "left": "D-pad ←", "right": "D-pad →"}
 
     def __init__(self, state):
         super().__init__(state)
-        self.lay.addWidget(heading("Button mapping"))
-        self.lay.addWidget(hint("Pick what each button does in this profile. Highlighted buttons differ from the "
-                                "factory layout; an orange dot means a macro runs on that button. L4, R4 and the "
-                                "two back paddles do nothing until you assign them."))
-        row = QHBoxLayout()
-        self.view = ControllerView()
-        self.view.clicked.connect(self._focus)
-        row.addWidget(self.view, 3)
-        side = QVBoxLayout()
+        head = QHBoxLayout()
+        head.addWidget(heading("Button mapping"))
+        head.addStretch(1)
+        reset = QPushButton("Factory layout for this profile")
+        reset.clicked.connect(self._reset)
+        head.addWidget(reset)
+        self.lay.addLayout(head)
+        self.lay.addWidget(hint("Click a button on the controller or pick from the lists. Buttons that do something "
+                                "different from the factory layout are outlined and show what they do now; an "
+                                "orange dot means a macro runs on that button. L4, R4 and the back paddles do "
+                                "nothing until you assign them. Home, ★ and Profile can't be remapped."))
+        views = QHBoxLayout()
+        self.front = ControllerView(back=False)
+        self.back = ControllerView(back=True)
+        for v, cap in ((self.front, "Front"), (self.back, "Back")):
+            v.clicked.connect(self._focus)
+            col = QVBoxLayout()
+            col.addWidget(v, 1)
+            lab = QLabel(cap)
+            lab.setAlignment(Qt.AlignCenter)
+            col.addWidget(lab)
+            views.addLayout(col, 3 if v is self.front else 2)
+        self.lay.addLayout(views, 3)
+
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(18)
+        grid.setVerticalSpacing(6)
         self.combos: dict[str, QComboBox] = {}
         self.labels: dict[str, QLabel] = {}
-        grid = QGridLayout()
-        r = 0
-        for title, keys in self.GROUPS:
+        for col, (title, keys) in enumerate(self.GROUPS):
             t = QLabel(title)
             f = t.font()
             f.setBold(True)
             t.setFont(f)
-            grid.addWidget(t, r, 0, 1, 2)
-            r += 1
-            for k in keys:
-                lab = QLabel(buttons.BY_KEY[k].label)
+            grid.addWidget(t, 0, col * 2, 1, 2)
+            for row, k in enumerate(keys, 1):
+                lab = QLabel(self.SHORT.get(k, buttons.BY_KEY[k].label))
                 combo = QComboBox()
-                combo.setMinimumWidth(170)
-                for target in (buttons.STAR_TARGETS if k == "star" else buttons.TARGETS):
+                combo.setMinimumWidth(118)
+                for target in buttons.TARGETS:
                     combo.addItem(buttons.TARGET_LABELS[target], target)
                 combo.currentIndexChanged.connect(lambda _i, key=k: self._picked(key))
-                grid.addWidget(lab, r, 0)
-                grid.addWidget(combo, r, 1)
+                grid.addWidget(lab, row, col * 2)
+                grid.addWidget(combo, row, col * 2 + 1)
                 self.combos[k] = combo
                 self.labels[k] = lab
-                r += 1
-        side.addLayout(grid)
-        reset = QPushButton("Factory layout for this profile")
-        reset.clicked.connect(self._reset)
-        side.addWidget(reset)
-        side.addStretch(1)
-        row.addLayout(side, 2)
-        self.lay.addLayout(row, 1)
+        for col in range(len(self.GROUPS)):
+            grid.setColumnStretch(col * 2 + 1, 1)
+        self.lay.addLayout(grid)
         self.mode_hint = hint("")
         self.lay.addWidget(self.mode_hint)
 
     def _focus(self, key):
+        self.front.select(key)
+        self.back.select(key)
         self.combos[key].setFocus()
         self.combos[key].showPopup()
 
@@ -106,7 +119,8 @@ class ButtonsPage(Page):
             return
         target = self.combos[key].currentData()
         self.cfg.set_button(self.slot, key, target)
-        self.view.select(key)
+        self.front.select(key)
+        self.back.select(key)
         self.changed()
         self.refresh()
 
@@ -128,12 +142,13 @@ class ButtonsPage(Page):
         for b in buttons.BUTTONS:
             t = buttons.target_of(table[b.index], b.key)
             targets[b.key] = t
+            if b.key not in self.combos:
+                continue
             combo = self.combos[b.key]
             i = combo.findData(t)
             if i < 0:
-                # a value the official app doesn't offer here (e.g. set by the factory or another tool)
-                label = buttons.TARGET_LABELS.get(t, f"Other ({t})")
-                combo.addItem(label, t)
+                # a value the official app doesn't offer here (set by the factory or another tool)
+                combo.addItem(buttons.TARGET_LABELS.get(t, f"Other ({t})"), t)
                 i = combo.count() - 1
             combo.setCurrentIndex(i)
             is_changed = table[b.index] != default[b.index]
@@ -147,9 +162,11 @@ class ButtonsPage(Page):
             h = cfg.macro(self.slot, i)
             if h.trigger and h.max_steps:
                 macro_keys.add(h.trigger)
-        self.view.set_state(targets, changed, macro_keys)
+        edition = self.state.status.edition if self.state.status else 0
+        for v in (self.front, self.back):
+            v.set_state(targets, changed, macro_keys, edition)
         self._quiet = False
-        self.mode_hint.setText(f"Button names follow the controller's {self.state.mode_name} mode. Each mode "
+        self.mode_hint.setText(f"Output names follow the controller's {self.state.mode_name} mode. Each mode "
                                f"(X-input, D-input, Switch) keeps its own settings; you're editing this one.")
 
 

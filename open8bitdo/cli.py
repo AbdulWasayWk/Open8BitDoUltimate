@@ -348,7 +348,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("map", help="remap a button: map PROFILE BUTTON TARGET")
     sp.add_argument("profile")
-    sp.add_argument("button", nargs="?", choices=list(buttons.BY_KEY))
+    sp.add_argument("button", nargs="?", choices=buttons.REMAPPABLE)
     sp.add_argument("target", nargs="?", help="one of: " + ", ".join(buttons.STAR_TARGETS))
     sp.add_argument("--reset", action="store_true", help="factory layout for this profile")
     sp.set_defaults(fn=cmd_map)

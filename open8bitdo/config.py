@@ -223,6 +223,8 @@ class Config:
 
     def set_button(self, slot, button: str, target: str):
         b = buttons.BY_KEY[button]
+        if button not in buttons.REMAPPABLE:
+            raise ValueError(f"{b.label} isn't remappable (the official app doesn't offer it either)")
         if target not in (buttons.STAR_TARGETS if button == "star" else buttons.TARGETS) \
                 and not target.startswith("custom:"):
             raise ValueError(f"{b.label} can't be set to {target!r}")

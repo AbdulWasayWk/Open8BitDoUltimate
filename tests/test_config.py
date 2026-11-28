@@ -47,12 +47,13 @@ class Fields(unittest.TestCase):
         self.assertEqual(cfg.button_target(0, "pl"), "a")
         self.assertTrue(cfg.mapping_valid(0))
         self.assertEqual(cfg.mapping(0)[19], buttons.MAP_BITS["a"])
-        cfg.set_button(0, "star", "auto_turbo")
-        self.assertEqual(cfg.button_target(0, "star"), "auto_turbo")
-        cfg.set_button(0, "star", "turbo")
-        self.assertEqual(cfg.button_target(0, "star"), "turbo")
         with self.assertRaises(ValueError):
-            cfg.set_button(0, "a", "turbo")         # turbo is only offered on ☆
+            cfg.set_button(0, "star", "auto_turbo")  # Home and ★ aren't remappable (as in the official app)
+        with self.assertRaises(ValueError):
+            cfg.set_button(0, "home", "a")
+        self.assertEqual(cfg.button_target(0, "star"), "turbo")      # its factory function
+        with self.assertRaises(ValueError):
+            cfg.set_button(0, "a", "turbo")         # turbo isn't a target for normal buttons
         cfg.set_button(0, "r4", "none")
         self.assertEqual(cfg.button_target(0, "r4"), "none")
         # other slots untouched

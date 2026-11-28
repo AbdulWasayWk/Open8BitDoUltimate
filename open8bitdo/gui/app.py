@@ -69,7 +69,16 @@ class MainWindow(QMainWindow):
                       MacrosPage(st), ProfilesPage(st), FirmwarePage(st)]
         self.nav = QListWidget()
         self.nav.setIconSize(QSize(22, 22))
-        self.nav.setFixedWidth(200)
+        self.nav.setFixedWidth(210)
+        self.nav.setSpacing(2)
+        f = self.nav.font()
+        f.setPointSizeF(f.pointSizeF() * 1.1)
+        self.nav.setFont(f)
+        self.nav.setStyleSheet(
+            "QListWidget { padding: 6px; border-radius: 8px; outline: 0; }"
+            "QListWidget::item { padding: 9px 8px; border-radius: 6px; color: palette(text); }"
+            "QListWidget::item:hover { background: palette(midlight); }"
+            "QListWidget::item:selected { background: palette(highlight); color: palette(highlighted-text); }")
         self.stack = QStackedWidget()
         for page in self.pages:
             item = QListWidgetItem(QIcon.fromTheme(NAV_ICONS.get(page.icon, "")), page.title)
