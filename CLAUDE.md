@@ -102,6 +102,9 @@ packaging/      PKGBUILD, 70-open8bitdo.rules, desktop file    tools/  install-u
 - Through the receiver, firmware C3 for the controller uses channel 0x06: untested.
 
 ## Findings log
+- 2026-12-03: **Installed as the Arch package `open8bitdo-git`** (r5.g5422f4f, user request), replacing the user install:
+  code changes in this checkout reach the installed app only after a rebuild + reinstall. Backups checksummed
+  before/after: identical; nothing written to the controller. (source: install session)
 - 2026-11-28: **Bug fixed: RT and Home bits were swapped in `MAP_BITS`.** User: "On profile 2, pressing RT opens the
   steam overlay". Profile 2 (made in our GUI) held RT = 0x20000, Home = 0x8000. Official `AutoR2AndHome` (called
   before every read) picks `changeKey()` (KEY_R2_MAP 0x8000, KEY_HOME_MAP 0x20000) for every pad except an SN30 Pro+
